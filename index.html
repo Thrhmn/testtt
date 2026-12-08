@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1424">
+<title>3D Model Viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+ "xeokit":"https://cdn.jsdelivr.net/npm/@xeokit/xeokit-sdk@2.6.114/dist/xeokit-sdk.es.min.js"}}
+</script>
+</head>
+<body>
+<section id="landing">
+  <div class="hero">
+    <h1>3D Model Viewer</h1>
+    <p>View IFC and SketchUp models directly in your browser.</p>
+    <div id="drop" tabindex="0">
+      <strong>Drop a model here</strong>
+      <span>or</span>
+      <button id="browse" class="primary">Browse Files</button>
+      <input id="file" type="file" accept=".xkt,.glb,.gltf" hidden>
+      <small>XKT (converted IFC) · GLB (SketchUp) · GLTF (self-contained only)<br>Max <b id="maxmb"></b> MB. Files stay on your device; nothing is uploaded.</small>
+    </div>
+    <div id="err" role="alert" hidden></div>
+  </div>
+</section>
+
+<section id="viewer" hidden>
+  <header>
+    <b>3D Model Viewer</b><span id="mname"></span>
+    <nav><button id="again">Upload another</button><button id="unload">Unload</button></nav>
+  </header>
+  <div id="stage">
+    <div id="host"></div>
+    <svg id="overlay"></svg>
+    <button id="chip" hidden></button>
+    <div id="toolbar">
+      <button data-a="fit">Fit</button><button data-a="reset">Reset camera</button>
+      <button data-a="ortho" class="tog">Ortho</button><button data-a="measure" class="tog">Measure</button>
+      <button data-a="hide">Hide</button><button data-a="isolate">Isolate</button><button data-a="showall">Show all</button>
+      <button data-a="full">Fullscreen</button><button data-a="panel" class="m-only">Panel</button>
+    </div>
+  </div>
+  <aside id="panel">
+    <div id="tabs"><button data-t="props" class="on">Properties</button><button data-t="tree">Tree</button><button data-t="meas">Measure</button><button data-t="sect">Section</button><button data-t="info">Model</button></div>
+    <div class="tab on" id="t-props"><p class="muted">Tap an object to see its properties.</p></div>
+    <div class="tab" id="t-tree"></div>
+    <div class="tab" id="t-meas">
+      <p class="muted">Turn on Measure, then tap two points on the model.</p>
+      <button id="clearm">Clear measurements</button><div id="mlist"></div>
+    </div>
+    <div class="tab" id="t-sect">
+      <label class="row"><input type="checkbox" id="s-on"> Enable section</label>
+      <label class="row">Axis <select id="s-axis"><option value="0">X</option><option value="1" selected>Y (up)</option><option value="2">Z</option></select></label>
+      <label class="row">Position <input type="range" id="s-t" min="0" max="1000" value="500"></label>
+      <label class="row"><input type="checkbox" id="s-flip"> Flip side</label>
+    </div>
+    <div class="tab" id="t-info">
+      <label class="row">Model units <select id="unit"><option value="1000">metres</option><option value="1">millimetres</option><option value="10">centimetres</option><option value="25.4">inches</option><option value="304.8">feet</option></select></label>
+      <div id="info"></div><button id="resetv">Reset viewer</button>
+    </div>
+  </aside>
+</section>
+
+<div id="loading" hidden><div class="spin"></div><span id="ltext">Loading…</span></div>
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
